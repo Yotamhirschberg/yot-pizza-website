@@ -13,21 +13,16 @@
 
   <style>
     :root{
-      /* Palette: deep, warm, boutique */
-      --espresso:#2b1e17;      /* dark brown */
+      --espresso:#2b1e17;
       --cocoa:#3a2a22;
-      --cream:#f5f0e8;         /* beige-cream */
+      --cream:#f5f0e8;
       --milk:#ffffff;
       --sand:#e7dccf;
       --linen:#fbf8f3;
-
-      /* Burgundy as subtle accent (not flashy) */
       --wine:#6b2b2b;
       --wine2:#7a3333;
-
       --ink:#16110e;
       --muted:#5f5650;
-
       --shadow: 0 22px 60px rgba(22,17,14,0.16);
       --shadow2: 0 10px 28px rgba(22,17,14,0.12);
       --radius: 20px;
@@ -54,7 +49,6 @@
 
     .container{max-width:var(--max); margin:0 auto; padding:0 18px;}
 
-    /* WhatsApp fixed (single) */
     .btn-whatsapp-fixed{
       position: fixed;
       bottom: 22px;
@@ -74,7 +68,6 @@
     }
     .btn-whatsapp-fixed:hover{transform:scale(1.03); filter:saturate(1.05)}
 
-    /* Hero (same structure, new boutique look) */
     .hero{
       position: relative;
       min-height: 86vh;
@@ -130,7 +123,6 @@
       font-weight: 300;
     }
 
-    /* Buttons */
     .btn{
       display:inline-flex;
       align-items:center;
@@ -164,9 +156,7 @@
       border-color: rgba(255,255,255,0.25);
       color: var(--milk);
     }
-    .btn-insta i{opacity:.95}
 
-    /* Floating cards container (same concept, new look) */
     .section-container{
       padding: 18px;
       margin-top: -56px;
@@ -200,7 +190,6 @@
       margin-bottom: 10px;
     }
 
-    /* About (same split layout, refined) */
     .about-split{display:flex; align-items:center; gap:34px;}
     .about-text{flex: 2;}
     .about-img{flex: 1;}
@@ -223,7 +212,6 @@
       pointer-events:none;
     }
 
-    /* Horizontal gallery (same structure, better “volume”) */
     .gallery-wrapper{margin-top: 18px;}
     .scroll-gallery{
       display:flex;
@@ -238,9 +226,13 @@
     .scroll-gallery::-webkit-scrollbar-track{background: rgba(43,30,23,0.10); border-radius:10px;}
     .scroll-gallery::-webkit-scrollbar-thumb{background: rgba(107,43,43,0.55); border-radius:10px;}
 
+    /* ===== GALLERY CARD - desktop ===== */
     .gallery-card{
-      min-width: 320px;
-      height: 420px;
+      min-width: 280px;
+      width: 280px;
+      /* יחס 4:3 - נוח לצפייה */
+      aspect-ratio: 4 / 3;
+      height: auto;
       border-radius: 18px;
       overflow:hidden;
       position:relative;
@@ -255,10 +247,10 @@
       width:100%;
       height:100%;
       object-fit: cover;
-      transform: scale(1.02);
+      object-position: center;
       transition: transform .25s ease;
     }
-    .gallery-card:hover img{transform: scale(1.06)}
+    .gallery-card:hover img{transform: scale(1.04)}
     .gallery-card:after{
       content:"";
       position:absolute; inset:0;
@@ -268,7 +260,6 @@
       pointer-events:none;
     }
 
-    /* Section CTAs */
     .cta-row{
       margin-top: 14px;
       display:flex;
@@ -286,7 +277,6 @@
     }
     .cta-note i{color: rgba(107,43,43,0.70)}
 
-    /* Footer */
     footer{
       background: linear-gradient(180deg, rgba(43,30,23,0.95), rgba(43,30,23,0.98));
       color: rgba(255,255,255,0.92);
@@ -297,7 +287,7 @@
     footer a{color: rgba(255,255,255,0.95); text-decoration: underline;}
     footer .small{font-size:0.85rem; opacity:0.7}
 
-    /* Lightbox (with navigation) */
+    /* Lightbox */
     .modal{
       display:none;
       position:fixed;
@@ -311,15 +301,20 @@
       width:min(1200px, 96vw);
       height:min(86vh, 920px);
       position:relative;
-      display:grid;
-      place-items:center;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
     }
     .modal-content{
-      max-width:100%;
-      max-height:100%;
+      max-width:95vw;
+      max-height:75vh;
+      width:auto;
+      height:auto;
+      object-fit:contain;
       border-radius: 14px;
       box-shadow: 0 26px 90px rgba(0,0,0,0.55);
-      background:#111;
+      background:transparent;
       user-select:none;
       -webkit-user-drag:none;
     }
@@ -356,81 +351,58 @@
     .prev{left:-6px}
     .next{right:-6px}
     .caption{
-      position:absolute;
-      left:0; right:0;
-      bottom:-10px;
+      width:100%;
       display:flex;
       justify-content:space-between;
       gap:10px;
       padding: 10px 12px;
       color: rgba(255,255,255,0.92);
       font-weight:900;
+      margin-top:10px;
     }
     .caption small{opacity:.75; font-weight:800}
 
-    /* Mobile */
-@media (max-width: 860px){
-  .about-split{flex-direction:column; align-items:stretch;}
-  .card{padding:24px}
-  .gallery-card{min-width: 75vw; height: 52vw; max-height: 340px;}
-}
-@media (max-width: 520px){
-  .btn-whatsapp-fixed span{display:none;}
-  .btn-whatsapp-fixed{padding:14px; border-radius:50%;}
-  .gallery-card{min-width: 82vw; height: 58vw; max-height: 280px;}
-  .prev{left:6px}
-  .next{right:6px}
-}
-    }/* --- מודל מותאם לנייד --- */
-.modal-frame {
-  display: flex !important;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  height: 100%;
-}
+    /* ===== MOBILE ===== */
+    @media (max-width: 860px){
+      .about-split{flex-direction:column; align-items:stretch;}
+      .card{padding:24px}
 
-.modal-content {
-  max-width: 95vw !important;
-  max-height: 75vh !important;
-  width: auto !important;
-  height: auto !important;
-  object-fit: contain !important;
-  background-color: transparent;
-}
+      /* כרטיסיה רחבה יותר, גובה מוגבל — לא "זום אין" */
+      .gallery-card{
+        min-width: 72vw;
+        width: 72vw;
+        aspect-ratio: 16 / 10;
+      }
+    }
 
-.caption {
-  width: 100%;
-  text-align: center;
-  color: white;
-  margin-top: 12px;
-  position: static;
-}
+    @media (max-width: 520px){
+      .btn-whatsapp-fixed span{display:none;}
+      .btn-whatsapp-fixed{padding:14px; border-radius:50%;}
 
-@media (max-width: 520px) {
-  .modal { padding: 10px; }
-  .modal-frame { width: 100%; height: 100%; }
-  .modal-content { max-height: 70vh !important; }
-  .navbtn { width: 40px; height: 40px; }
-  .prev { left: 2px; }
-  .next { right: 2px; }
-  .close { top: 4px; right: 4px; }
-}
-}
+      /* במובייל קטן — עדיין 4:3 אבל רוחב טוב */
+      .gallery-card{
+        min-width: 80vw;
+        width: 80vw;
+        aspect-ratio: 4 / 3;
+      }
 
-
+      .prev{left:6px}
+      .next{right:6px}
+      .modal { padding: 10px; }
+      .modal-frame { width: 100%; height: 100%; }
+      .modal-content { max-height: 70vh; }
+      .navbtn { width: 40px; height: 40px; }
+      .close { top: 4px; right: 4px; }
+    }
   </style>
 </head>
 
 <body>
-  <!-- Single WhatsApp fixed -->
   <a href="https://wa.me/972559952451" class="btn-whatsapp-fixed" target="_blank" rel="noopener">
     <i class="fab fa-whatsapp" style="font-size:1.5rem;"></i>
     <span>דברו איתי</span>
   </a>
 
-  <!-- HERO -->
   <div class="hero" id="top">
     <div class="hero-overlay"></div>
     <div class="hero-content">
@@ -449,7 +421,6 @@
 
   <div class="section-container">
 
-    <!-- ABOUT (same structure) -->
     <div class="card" id="about">
       <span class="subtle">נעים להכיר</span>
       <div class="about-split">
@@ -466,8 +437,6 @@
           <p>
             אני מביא אליכם הביתה את איטליה הקלאסית, עם טוויסטים מודרניים וחומרי גלם שלא מתפשרים עליהם. מהקמח, דרך העגבניות ועד לפרמזן.
           </p>
-
-          <!-- CTA at end of paragraph/section -->
           <div class="cta-row">
             <a href="https://wa.me/972559952451?text=היי יותם, אשמח לפרטים ולתאם תאריך" class="btn btn-primary" target="_blank" rel="noopener">
               דברו איתי בוואטסאפ
@@ -477,23 +446,18 @@
       </div>
     </div>
 
-    <!-- EVENTS (same structure, new style) -->
     <div id="events" class="card">
       <span class="subtle"><i class="fas fa-utensils"></i> אירועי שף פרטיים</span>
       <h2>אירוע שמרגיש כמו איטליה — אצלכם בבית</h2>
-
       <p style="color:rgba(22,17,14,0.86)">
         אני מביא את האותנטיות של איטליה ישירות אליכם, בלי פילטרים. עם חומרי הגלם הכי טריים שיש, טאבון לוהט וצוות מקצועי שבא לעבוד עם הנשמה — אנחנו נרים לכם אירוע מדויק, טעים ומלא אווירה.
       </p>
       <p>
         אנחנו דואגים להכל – לאווירה, לאוכל ולשירות המוקפד – כדי שאתם תוכלו פשוט ליהנות.
       </p>
-
       <div class="gallery-wrapper">
         <p class="cta-note"><i class="fas fa-arrow-right"></i> גללו שמאלה לעוד תמונות (לחצו למסך מלא + דפדוף)</p>
-
         <div class="scroll-gallery" aria-label="גלריית אירועים">
-          <!-- event1..event15 -->
           <div class="gallery-card" data-group="events" data-index="0"><img src="event1.jpg"  alt="אירוע 1"  loading="lazy" decoding="async"></div>
           <div class="gallery-card" data-group="events" data-index="1"><img src="event2.jpg"  alt="אירוע 2"  loading="lazy" decoding="async"></div>
           <div class="gallery-card" data-group="events" data-index="2"><img src="event3.jpg"  alt="אירוע 3"  loading="lazy" decoding="async"></div>
@@ -511,8 +475,6 @@
           <div class="gallery-card" data-group="events" data-index="14"><img src="event15.jpg" alt="אירוע 15" loading="lazy" decoding="async"></div>
         </div>
       </div>
-
-      <!-- CTA at end of section -->
       <div class="cta-row">
         <a href="https://wa.me/972559952451?text=אשמח לפרטים על אירוע שף" class="btn btn-primary" target="_blank" rel="noopener">
           בדיקת תאריך לאירוע
@@ -520,23 +482,18 @@
       </div>
     </div>
 
-    <!-- WORKSHOPS (same structure, new style) -->
     <div id="workshops" class="card">
       <span class="subtle"><i class="fas fa-pizza-slice"></i> סדנאות איטלקיות</span>
       <h2>ערב של יצירה, יין ואוכל איטלקי אמיתי</h2>
-
       <p style="color:rgba(22,17,14,0.86)">
         אם אתם רוצים לחוות את איטליה לערב אחד – הגעתם למקום הנכון. הסדנאות שלי הן חוויה שלמה של יצירה, טכניקה וכיף — בלי לחץ, עם הרבה טעם.
       </p>
       <p>
         נכין יחד ארוחה איטלקית מלאה מא' ועד ת', נרגיש את הבצק בידיים, נלמד את הסודות הקטנים, ובסוף נשב לשולחן עמוס בכל טוב מעשה ידיכם.
       </p>
-
       <div class="gallery-wrapper">
         <p class="cta-note"><i class="fas fa-arrow-right"></i> גללו שמאלה לעוד תמונות (לחצו למסך מלא + דפדוף)</p>
-
         <div class="scroll-gallery" aria-label="גלריית סדנאות">
-          <!-- workshop1..workshop14 -->
           <div class="gallery-card" data-group="workshops" data-index="0"><img src="workshop1.jpg"  alt="סדנה 1"  loading="lazy" decoding="async"></div>
           <div class="gallery-card" data-group="workshops" data-index="1"><img src="workshop2.jpg"  alt="סדנה 2"  loading="lazy" decoding="async"></div>
           <div class="gallery-card" data-group="workshops" data-index="2"><img src="workshop3.jpg"  alt="סדנה 3"  loading="lazy" decoding="async"></div>
@@ -553,8 +510,6 @@
           <div class="gallery-card" data-group="workshops" data-index="13"><img src="workshop14.jpg" alt="סדנה 14" loading="lazy" decoding="async"></div>
         </div>
       </div>
-
-      <!-- CTA at end of section -->
       <div class="cta-row">
         <a href="https://wa.me/972559952451?text=אשמח לפרטים על סדנה" class="btn btn-primary" target="_blank" rel="noopener">
           שריינו סדנה
@@ -564,7 +519,6 @@
 
   </div>
 
-  <!-- Lightbox Modal with navigation -->
   <div id="imageModal" class="modal" aria-hidden="true" role="dialog" aria-label="תצוגת תמונה במסך מלא">
     <div class="modal-frame">
       <button class="close" type="button" aria-label="סגור"><i class="fas fa-xmark"></i></button>
@@ -589,7 +543,6 @@
   </footer>
 
   <script>
-    // Groups for navigation
     const groups = {
       events: Array.from({length: 15}, (_, i) => ({ src: `event${i+1}.jpg`, alt: `אירוע ${i+1}` })),
       workshops: Array.from({length: 14}, (_, i) => ({ src: `workshop${i+1}.jpg`, alt: `סדנה ${i+1}` }))
@@ -642,7 +595,6 @@
       render();
     }
 
-    // Bind click on gallery cards
     document.querySelectorAll(".gallery-card").forEach(el => {
       el.addEventListener("click", () => {
         const group = el.getAttribute("data-group");
@@ -651,25 +603,21 @@
       });
     });
 
-    // Controls
     btnClose.addEventListener("click", closeModal);
     btnNext.addEventListener("click", next);
     btnPrev.addEventListener("click", prev);
 
-    // Close on background click
     modal.addEventListener("click", (e) => {
       if (e.target === modal) closeModal();
     });
 
-    // Keyboard navigation
     document.addEventListener("keydown", (e) => {
       if (modal.getAttribute("aria-hidden") === "true") return;
       if (e.key === "Escape") closeModal();
-      if (e.key === "ArrowLeft") next();     // feels natural in RTL
+      if (e.key === "ArrowLeft") next();
       if (e.key === "ArrowRight") prev();
     });
 
-    // Touch swipe (mobile)
     let startX = 0, startY = 0, swiping = false;
 
     modal.addEventListener("touchstart", (e) => {
